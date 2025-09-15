@@ -24,7 +24,7 @@ const API_KEY = `9217a7b90dc1639bc70063327cb4c74c`;
 
 function WeatherApp() {
   const [inputCity, setInputCity] = useState("");
-  const [currentCity, setCurrentCity] = useState("" || "egypt");
+  const [currentCity, setCurrentCity] = useState("" || "Cairo");
   const [temp, setTemp] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [maxTemp, setMaxTemp] = useState(null);
