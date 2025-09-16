@@ -61,18 +61,21 @@ function WeatherApp() {
     if (!currentCity) return;
 
     setIsLoading(true);
-    setError(null); // 🟢 كل مرة نعمل سيرش نمسح الخطأ القديم
+    setError(null);
+
+    const controller = new AbortController();
 
     axios
       .get(
-        `https://api.openweathermap.org/data/2.5/weather?q=${currentCity}&appid=${API_KEY}&units=metric&lang=ar`
+        `https://api.openweathermap.org/data/2.5/weather?q=${currentCity}&appid=${API_KEY}&units=metric&lang=ar`,
+        { signal: controller.signal }
       )
       .then(function (response) {
         setTemp(Math.round(response.data.main.temp));
         setMaxTemp(Math.round(response.data.main.temp_max));
         setMinTemp(Math.round(response.data.main.temp_min));
         setWeatherStatus(response.data.weather[0].main);
-      console.log(response.data)
+        console.log(response.data);
       })
       .catch(function (error) {
         console.log(error);
@@ -81,6 +84,10 @@ function WeatherApp() {
       .finally(() => {
         setIsLoading(false);
       });
+    // Cleanup
+    // return ()=>{
+    //   controller.abort();
+    // }
   }, [currentCity]);
 
   return (
@@ -105,9 +112,16 @@ function WeatherApp() {
         <CardContent sx={{ mt: 2, p: 4 }}>
           {/* Search Section */}
           <Box
-            display="flex"
             alignItems="center"
             mb={4}
+            sx={{
+              display: "flex",
+              flexDirection: { xs: "column", sm: "row" },
+              gap: 2,
+              width: "100%",
+              maxWidth: 500,
+              mx: "auto",
+            }}
             component="form"
             onSubmit={(e) => e.preventDefault()}
           >
@@ -116,10 +130,11 @@ function WeatherApp() {
               variant="outlined"
               fullWidth
               sx={{
-                mr: 2,
+                
                 "& .MuiOutlinedInput-root": {
                   borderRadius: "12px",
                 },
+                fontSize: { xs: "0.8rem", sm: "1rem" },
               }}
               value={inputCity}
               onChange={(e) => setInputCity(e.target.value)}
@@ -134,6 +149,9 @@ function WeatherApp() {
                 borderRadius: "12px",
                 background: "linear-gradient(45deg, #2196f3, #21cbf3)",
                 boxShadow: 3,
+                fontSize: { xs: "0.7rem", sm: "0.9rem", md: "1rem" },
+                padding: { xs: "6px", sm: "8px 16px" },
+                width: { xs: "100%", sm: "auto" },
               }}
               onClick={handleSearchClick}
             >
